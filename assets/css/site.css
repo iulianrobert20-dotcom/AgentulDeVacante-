@@ -656,3 +656,115 @@ body:not(.site-v2) article{
     transition-duration:.01ms!important;
   }
 }
+
+/* Antet comun: căutarea rămâne vizibilă pe fiecare pagină și pe telefon. */
+html:has(body.has-affiliate-header),body.has-affiliate-header{overflow-x:clip}
+.adv-site-header{
+  position:sticky;top:0;z-index:5000;width:100%;
+  background:#fff;border-bottom:1px solid #dbe6eb;
+  padding-top:env(safe-area-inset-top,0px);
+  color:#18303d;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+  line-height:1.4;text-align:left;
+}
+.adv-header-inner{
+  position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;
+  align-items:center;gap:22px;width:min(1160px,calc(100% - 32px));
+  min-height:82px;margin:0 auto;padding:10px 0;
+}
+.adv-site-header .adv-brand{
+  display:inline-flex;align-items:center;gap:8px;min-width:0;
+  font-weight:800;font-size:1.03rem;letter-spacing:-.04em;
+  color:#092c3e;text-decoration:none;white-space:nowrap;
+}
+.adv-brand img{display:block;width:56px;height:44px;object-fit:contain;flex:none}
+.adv-brand>span>span{color:#008b99}.adv-brand small{font-size:.72em}
+.adv-site-header .adv-desktop-nav,.adv-site-header .adv-mobile-nav{
+  position:static;inset:auto;z-index:auto;width:auto;margin:0;padding:0;
+  border:0;background:transparent;backdrop-filter:none;box-shadow:none;
+  font-family:inherit;text-align:left;
+}
+.adv-site-header .adv-desktop-nav{display:flex;align-items:center;justify-content:center;gap:18px}
+.adv-site-header .adv-desktop-nav a,.adv-site-header .adv-mobile-nav a{
+  color:#294c5b;text-decoration:none;font-size:.9375rem;font-weight:650;
+  line-height:1.4;white-space:nowrap;
+}
+.adv-site-header a:hover,.adv-site-header a[aria-current="page"]{color:#00677f}
+.adv-site-header .adv-header-search{
+  display:inline-flex;align-items:center;justify-content:center;min-height:48px;
+  padding:12px 18px;border-radius:999px;background:#e4a332;color:#132d39;
+  font-size:.9375rem;font-weight:800;text-decoration:none;white-space:nowrap;
+  box-shadow:0 6px 18px rgba(228,163,50,.2);
+}
+.adv-site-header .adv-header-search:hover{background:#f0b447;color:#132d39}
+.adv-site-header .adv-menu-toggle{
+  display:none;align-items:center;justify-content:center;width:44px;height:44px;
+  border:1px solid #c5d8df;border-radius:12px;background:#fff;color:#092c3e;
+  font:700 1.4rem/1 system-ui;cursor:pointer;
+}
+.adv-site-header .adv-mobile-nav{display:none}
+.adv-site-header a:focus-visible,.adv-site-header button:focus-visible,
+.adv-affiliate-card a:focus-visible{outline:3px solid #00758c;outline-offset:4px}
+.adv-card-container{width:min(900px,calc(100% - 32px));margin:30px auto}
+.adv-affiliate-card{
+  clear:both;display:block;margin:28px 0;padding:26px;
+  border:1px solid #bddfe7;border-radius:22px;background:#edf8fb;
+  box-shadow:0 8px 26px rgba(9,44,62,.06);text-align:left;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:1rem;line-height:1.6;color:#18303d;
+}
+.adv-affiliate-card .adv-card-kicker{
+  display:block;margin:0 0 8px;font-size:.875rem;letter-spacing:.045em;
+  font-weight:800;text-transform:uppercase;color:#00677f;
+}
+body .adv-affiliate-card h2{
+  margin:0 0 12px;padding:0;border:0;color:#092c3e!important;
+  font:800 clamp(1.4rem,2.4vw,1.9rem)/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;
+  letter-spacing:-.025em;
+}
+body .adv-affiliate-card p{margin:0 0 14px;color:#365362!important;font-size:1rem;line-height:1.6}
+body .adv-affiliate-card .adv-historical-note{font-size:.875rem;color:#445b66!important}
+.adv-card-actions{display:flex;align-items:center;flex-wrap:wrap;gap:16px;margin:18px 0 12px}
+body .adv-affiliate-card .adv-search-button{
+  display:inline-flex;justify-content:center;align-items:center;min-height:48px;
+  padding:12px 20px;border-radius:999px;background:#e4a332;color:#132d39!important;
+  font-size:1rem;font-weight:800;text-decoration:none;
+}
+body .adv-affiliate-card .adv-help-link{color:#00677f!important;font-weight:750;text-underline-offset:3px}
+body .adv-affiliate-card .adv-card-disclosure{margin:0;font-size:.875rem;color:#445b66!important}
+body.legacy-content article{padding-top:40px}
+body.legacy-content .hero-charter{padding-top:55px}
+body.legacy-content .hero-charter h1,body.legacy-content .hero-charter h3,
+body.legacy-content .hero-charter p,body.legacy-content .hero-charter strong{color:#fff!important}
+body.error-page{display:block;padding:0;text-align:center}
+.error-page .wrap{width:min(720px,calc(100% - 32px));max-width:720px;margin:48px auto}
+.error-page .role-disclosure{margin-top:32px;text-align:left}
+.has-affiliate-header #main,.has-affiliate-header #cerere-oferta,
+.has-affiliate-header #cauta-vacante{scroll-margin-top:102px}
+@media(max-width:1100px){
+  .adv-header-inner{grid-template-columns:minmax(0,1fr) auto auto;gap:16px}
+  .adv-site-header .adv-desktop-nav{display:none}
+  .adv-site-header .adv-menu-toggle{display:inline-flex}
+  .adv-site-header .adv-mobile-nav.open{
+    display:grid;position:absolute;inset:calc(100% + 1px) 0 auto;
+    padding:12px;background:#fff;border:1px solid #dbe6eb;border-radius:0 0 18px 18px;
+    box-shadow:0 12px 28px rgba(9,44,62,.15);gap:4px;
+    max-height:calc(100dvh - 155px);overflow-y:auto;
+  }
+  .adv-site-header .adv-mobile-nav a{padding:12px;border-radius:9px;white-space:normal}
+  .adv-site-header .adv-mobile-nav a:hover{background:#eaf7fa}
+}
+@media(max-width:680px){
+  .adv-header-inner{grid-template-columns:minmax(0,1fr) 44px;gap:8px 12px;width:calc(100% - 24px);padding:8px 0}
+  .adv-site-header .adv-brand{font-size:1rem}
+  .adv-brand img{width:48px;height:38px}
+  .adv-site-header .adv-menu-toggle{grid-row:1;grid-column:2}
+  .adv-site-header .adv-header-search{grid-row:2;grid-column:1/-1;width:100%;min-height:44px;padding:10px 14px}
+  .adv-affiliate-card{padding:22px 18px;margin-block:24px}
+  .adv-card-actions{display:grid;gap:14px}
+  .adv-card-actions a{text-align:center}
+  .has-affiliate-header #main,.has-affiliate-header #cerere-oferta,
+  .has-affiliate-header #cauta-vacante{scroll-margin-top:145px}
+  body.legacy-content article{padding-top:28px}
+  body.legacy-content .hero-charter{padding-top:35px}
+  .has-affiliate-header .social-dock{position:static;flex-direction:row;justify-content:center;flex-wrap:wrap;margin:28px auto;width:calc(100% - 32px)}
+}

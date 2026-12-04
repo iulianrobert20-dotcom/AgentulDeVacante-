@@ -30,7 +30,7 @@
     .quick-links{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center}
     .ql{background:var(--sand);color:var(--text);padding:.45rem 1rem;border-radius:50px;text-decoration:none;font-size:.85rem;font-weight:500;transition:background .2s}
     .ql:hover{background:var(--gold);color:var(--dark)}
-  
+
     /* Dark mode proof - force light colors */
     html{background:#fdf9f3 !important}
     body{background-color:#fdf9f3 !important;color:#2d3d47 !important}
@@ -45,10 +45,23 @@
   <meta property="og:image:width" content="1200"/>
   <meta property="og:image:height" content="630"/>
   <meta property="og:image:alt" content="AgentulDeVacante.ro – pagina nu a fost găsită"/>
-  <link rel="stylesheet" href="/assets/css/site.css">
-  <script defer src="/assets/js/site.js"></script>
+  <link rel="stylesheet" href="/assets/css/site.css?v=20261204-sitewide">
+  <script defer src="/assets/js/site.js?v=20261204-sitewide"></script>
 </head>
-<body>
+<body class="has-affiliate-header legacy-content error-page">
+<a class="skip-link" href="#main">Sari la conținut</a>
+<!-- affiliate-header:start -->
+<header class="adv-site-header" id="navbar">
+  <div class="adv-header-inner">
+    <a class="adv-brand" href="/index.html" aria-label="AgentulDeVacante.ro - Acasă"><img src="/assets/images/logo-mark.png" alt="" width="56" height="44" aria-hidden="true"><span>Agentul<span>DeVacante</span><small>.ro</small></span></a>
+    <nav class="adv-desktop-nav" aria-label="Navigație principală"><a href="/index.html">Acasă</a><a href="/pachete-turistice.html">Oferte</a><a href="/index.html#destinatii">Destinații</a><a href="/index.html#ghiduri">Ghiduri</a><a href="/despre-mine.html">Despre</a></nav>
+    <a class="adv-header-search" href="https://app.destine-holidays.ro/a/N2MxN2YxNmM2NzNjOTUzODA0ODc0NGU1MDllZmI2OWE" target="_blank" rel="sponsored noopener" data-affiliate-search="header" aria-label="Caută vacanțe online pe Destine Holidays, prin link de afiliere, într-o filă nouă">Caută vacanțe online</a>
+    <button class="adv-menu-toggle" type="button" data-menu-toggle aria-controls="adv-mobile-menu" aria-expanded="false" aria-label="Deschide meniul">☰</button>
+    <nav class="adv-mobile-nav" data-mobile-nav id="adv-mobile-menu" aria-label="Navigație mobilă"><a href="/index.html">Acasă</a><a href="/pachete-turistice.html">Oferte</a><a href="/index.html#destinatii">Destinații</a><a href="/index.html#ghiduri">Ghiduri</a><a href="/despre-mine.html">Despre</a><a class="" href="https://app.destine-holidays.ro/a/N2MxN2YxNmM2NzNjOTUzODA0ODc0NGU1MDllZmI2OWE" target="_blank" rel="sponsored noopener" data-affiliate-search="mobile_nav" aria-label="Caută vacanțe online pe Destine Holidays, prin link de afiliere, într-o filă nouă">Caută vacanțe online</a><a href="/index.html#cerere-oferta">Cere ajutorul lui Robert</a></nav>
+  </div>
+</header>
+<!-- affiliate-header:end -->
+<main id="main">
 
 <div class="wrap">
   <a href="/" class="logo logo-404" aria-label="AgentulDeVacante.ro - Acasă">
@@ -68,7 +81,17 @@
     <a href="https://wa.me/40774171971?text=Buna ziua! Nu am gasit pagina pe care o cautam." target="_blank" class="btn-wa">💬 WhatsApp</a>
   </div>
 
-  <div class="links">
+  <!-- affiliate-card:start -->
+<aside class="adv-affiliate-card" aria-labelledby="adv-search-title">
+  <span class="adv-card-kicker">Căutare online · Destine Holidays</span>
+  <h2 id="adv-search-title">Continuă cu o căutare de vacanță</h2>
+  <p>Alege destinația, perioada, plecarea și călătorii direct în platforma Destine Holidays. Dacă vrei să discutăm variantele, îmi poți trimite o cerere personalizată.</p>
+
+  <div class="adv-card-actions"><a class="adv-search-button" href="https://app.destine-holidays.ro/a/N2MxN2YxNmM2NzNjOTUzODA0ODc0NGU1MDllZmI2OWE" target="_blank" rel="sponsored noopener" data-affiliate-search="content" aria-label="Caută vacanțe online pe Destine Holidays, prin link de afiliere, într-o filă nouă">Caută vacanțe online</a><a class="adv-help-link" href="/index.html#cerere-oferta">Cere ajutorul lui Robert</a></div>
+  <p class="adv-card-disclosure">Se deschide pe Destine Holidays într-o filă nouă. Link de afiliere: rezervările pornite prin el pot fi asociate profilului meu.</p>
+</aside>
+<!-- affiliate-card:end -->
+<div class="links">
     <p>Sau mergi direct la:</p>
     <div class="quick-links">
       <a href="/pachete-turistice.html" class="ql">🏖️ Pachete turistice</a>
@@ -80,6 +103,7 @@
   </div>
 </div>
 
+</main>
 <script>
   const movedPages = {
     '/agentuldevacante.ro/grecia-sau-turcia-ce-sa-alegi-2026.html': ['/grecia-sau-turcia-ce-sa-alegi-2026.html', 'Grecia sau Turcia'],

@@ -1,11 +1,14 @@
 # AgentulDeVacante.ro – versiunea V3
 
 ## Căutare online prin afiliere – 4 decembrie 2026
-- Pagina principală și pagina Oferte au butoane către motorul de căutare Destine Holidays, folosind linkul de afiliere verificat din codul QR.
+- Toate cele 22 de pagini au un antet comun cu „Caută vacanțe online”, vizibil și pe telefon, plus acces în meniul mobil.
+- Ghidurile, pagina Despre și 404 au și o secțiune de căutare în conținut. Pagina principală și Oferte păstrează secțiunile dedicate; politica de confidențialitate are accesul în antet.
 - Căutarea se deschide într-o filă nouă pe platforma partenerului. Formularul WhatsApp oferă în continuare o cerere personalizată; câmpurile sale nu sunt trimise către Destine prin link.
 - Butoanele folosesc linkuri HTML directe și funcționează fără JavaScript. Nu este încorporat un motor extern prin iframe.
 - Evenimentul GA4 `vacation_search_open` este trimis numai după acordul pentru statistici, cu poziția butonului și numele partenerului, fără datele formularului.
-- Linkul de afiliere este prezent explicit în `index.html` și `pachete-turistice.html`; la schimbarea lui trebuie actualizate toate atributele `href` marcate cu `data-affiliate-search`.
+- Linkurile sunt prezente în HTML, fără dependență de JavaScript. Antetul și noile secțiuni se sincronizează cu `node scripts/sync-affiliate.mjs`; la schimbarea URL-ului se actualizează constanta din script și linkurile dedicate din `index.html` și `pachete-turistice.html`.
+- Verificare completă: `node scripts/check-affiliate.mjs` și `node scripts/check-p0.mjs`. Prima verificare controlează toate paginile, meniurile, URL-ul de afiliere, ancorele, resursele și datele structurate.
+- Ghidurile istorice pentru sezonul 2026 au o precizare de reconfirmare. Promisiunile de preț din metadatele a șapte pagini au fost înlocuite cu descrieri fără tarife neconfirmate.
 
 ## Modificări vizuale
 - logo nou, profesionist, folosit în antet, footer, articole și favicon;

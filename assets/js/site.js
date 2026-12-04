@@ -48,7 +48,7 @@
     banner.setAttribute('aria-labelledby', 'cookie-title');
     banner.innerHTML = `
       <h2 id="cookie-title">Preferințe pentru statistici</h2>
-      <p>Site-ul folosește Google Analytics numai dacă accepți. Cookie-urile necesare funcționării preferinței nu pot fi dezactivate. Poți afla mai multe în <a href="politica-confidentialitate.html#cookie-uri">politica de confidențialitate</a>.</p>
+      <p>Site-ul folosește Google Analytics numai dacă accepți. Cookie-urile necesare funcționării preferinței nu pot fi dezactivate. Poți afla mai multe în <a href="/politica-confidentialitate.html#cookie-uri">politica de confidențialitate</a>.</p>
       <div class="cookie-actions">
         <button class="cookie-accept" type="button" data-cookie-choice="accepted">Accept statisticile</button>
         <button class="cookie-reject" type="button" data-cookie-choice="rejected">Continuă fără statistici</button>
@@ -102,7 +102,7 @@
     const disclosure = document.createElement('aside');
     disclosure.className = 'role-disclosure';
     disclosure.setAttribute('aria-label', 'Clarificare privind rolul site-ului');
-    disclosure.innerHTML = '<div class="container"><strong>Clarificare:</strong> AgentulDeVacante.ro este site-ul personal de prezentare și promovare al lui Stoica Robert și <strong>nu este agenție de turism</strong>. Pachetele turistice sunt oferite și contractate prin <a href="https://www.destine-holidays.ro/" target="_blank" rel="noopener">Destine Holidays</a>, iar agenția organizatoare este indicată în oferta și contractul transmise clientului. <a href="despre-mine.html">Detalii despre rolul meu →</a></div>';
+    disclosure.innerHTML = '<div class="container"><strong>Clarificare:</strong> AgentulDeVacante.ro este site-ul personal de prezentare și promovare al lui Stoica Robert și <strong>nu este agenție de turism</strong>. Pachetele turistice sunt oferite și contractate prin <a href="https://www.destine-holidays.ro/" target="_blank" rel="noopener">Destine Holidays</a>, iar agenția organizatoare este indicată în oferta și contractul transmise clientului. <a href="/despre-mine.html">Detalii despre rolul meu →</a></div>';
     const footer = document.querySelector('footer');
     const dock = document.querySelector('.social-dock');
     if (footer) footer.parentNode.insertBefore(disclosure, footer);
@@ -115,19 +115,36 @@
     const menu = document.querySelector('[data-mobile-nav]');
     const dock = document.querySelector('.social-dock');
     if (!button || !menu) return;
+    const closeMenu = (returnFocus = false) => {
+      menu.classList.remove('open');
+      button.setAttribute('aria-expanded', 'false');
+      button.setAttribute('aria-label', 'Deschide meniul');
+      button.textContent = '☰';
+      if (dock) dock.style.removeProperty('display');
+      if (returnFocus) button.focus();
+    };
     button.addEventListener('click', () => {
       const open = menu.classList.toggle('open');
       button.setAttribute('aria-expanded', String(open));
+      button.setAttribute('aria-label', open ? 'Închide meniul' : 'Deschide meniul');
       button.textContent = open ? '✕' : '☰';
-      if (dock) dock.style.display = open ? 'none' : 'flex';
+      if (dock) {
+        if (open) dock.style.display = 'none';
+        else dock.style.removeProperty('display');
+      }
     });
     menu.addEventListener('click', (event) => {
-      if (event.target.closest('a')) {
-        menu.classList.remove('open');
-        button.setAttribute('aria-expanded', 'false');
-        button.textContent = '☰';
-        if (dock) dock.style.display = 'flex';
-      }
+      if (event.target.closest('a')) closeMenu();
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && menu.classList.contains('open')) closeMenu(true);
+    });
+    document.addEventListener('click', (event) => {
+      if (menu.classList.contains('open') && !menu.contains(event.target) && !button.contains(event.target)) closeMenu();
+    });
+    const desktop = window.matchMedia('(min-width:1101px)');
+    desktop.addEventListener('change', (event) => {
+      if (event.matches) closeMenu();
     });
   }
 
