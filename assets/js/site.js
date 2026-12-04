@@ -193,7 +193,8 @@
       const link = event.target.closest('a[href]');
       if (!link) return;
       const href = link.getAttribute('href') || '';
-      if (href.includes('wa.me/')) track('whatsapp_open', { method: 'link', link_url: href, page_location: location.href });
+      if (link.hasAttribute('data-affiliate-search')) track('vacation_search_open', { partner: 'destine_holidays', placement: link.dataset.affiliateSearch, page_location: location.href });
+      else if (href.includes('wa.me/')) track('whatsapp_open', { method: 'link', link_url: href, page_location: location.href });
       else if (href.includes('whatsapp.com/channel')) track('whatsapp_channel_click', { page_location: location.href });
       else if (href.startsWith('tel:')) track('phone_click', { page_location: location.href });
       else if (href.startsWith('mailto:')) track('email_click', { page_location: location.href });

@@ -222,7 +222,56 @@ body.site-v2 button{
   padding:6px 0;
 }
 
-/* Formular lat, separat de imagine */
+/* Căutare prin partener și formular personalizat */
+.hero-search-note{
+  max-width:540px;
+  margin:12px 0 0;
+  color:#e0eaf0;
+  font-size:.875rem;
+}
+.partner-search-section{padding:32px 0}
+.vacation-search-card{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(260px,310px);
+  align-items:center;
+  gap:32px;
+  padding:30px;
+  border:1px solid #c5e1e8;
+  border-radius:24px;
+  background:linear-gradient(120deg,#fff,var(--blue-soft));
+  color:var(--ink);
+  box-shadow:0 12px 36px rgba(9,44,62,.1);
+}
+.vacation-search-copy h2{
+  margin:6px 0 12px;
+  color:var(--navy);
+  font-size:clamp(1.6rem,2.8vw,2.2rem);
+  line-height:1.15;
+  letter-spacing:-.03em;
+}
+.vacation-search-copy p{margin:0;color:#445d68}
+.vacation-search-copy .kicker{font-size:.875rem}
+.vacation-search-copy .affiliate-disclosure{
+  margin-top:14px;
+  font-size:.875rem;
+  color:#49616d;
+}
+.vacation-search-actions{text-align:center}
+.vacation-search-actions .btn{width:100%;min-height:52px}
+.partner-search-note{margin:8px 0 16px;font-size:.875rem;color:#49616d}
+.vacation-help-link{font-weight:700;text-underline-offset:3px}
+.vacation-search-card a:focus-visible,.hero-actions a:focus-visible{
+  outline:3px solid var(--blue);
+  outline-offset:4px;
+}
+.hero-actions a:focus-visible{outline-color:#fff}
+#cauta-vacante,#cerere-oferta{scroll-margin-top:135px}
+.lead-search-section .vacation-search-card{margin-bottom:26px}
+@media(max-width:680px){
+  .vacation-search-card{grid-template-columns:1fr;gap:22px;padding:24px 18px}
+  .partner-search-section{padding:22px 0}
+  #cauta-vacante,#cerere-oferta{scroll-margin-top:86px}
+}
 .lead-search-section{
   position:relative;
   z-index:4;
