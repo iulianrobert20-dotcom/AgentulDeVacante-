@@ -31,7 +31,6 @@
 .home-search-action{text-align:center}
 .home-search-action .home-button{width:100%;font-size:1.18rem;min-height:58px}
 .home-v4 .home-search-action p{font-size:.875rem;color:#505a70;margin:8px 0 0}
-.home-v4 .home-affiliate-note{grid-column:1/-1;margin:0;padding-top:7px;font-size:.875rem;color:#596378}
 .home-destinations{padding-top:48px}
 .home-v4 .home-section-title{position:relative;margin:0 0 34px;font-size:clamp(1.8rem,2.6vw,2.5rem);line-height:1.18;letter-spacing:-.035em;color:#202855;font-weight:800}
 .home-section-title::after{content:"";position:absolute;left:2px;bottom:-14px;width:62px;height:4px;background:#ff7900;border-radius:8px}
@@ -96,6 +95,9 @@
 .home-v4 .cookie-reject{background:#edf0f8;color:#202855}
 .home-v4 .cookie-banner{border-color:#dce1ef}
 .home-v4 .cookie-banner p{font-size:.9375rem}
+/* Cele patru butoane sociale rămân flotante, inclusiv pe telefon. */
+.home-v4.has-affiliate-header .social-dock{position:fixed;right:max(12px,env(safe-area-inset-right,0px));bottom:max(18px,calc(env(safe-area-inset-bottom,0px) + 18px));width:auto;margin:0;flex-direction:column;flex-wrap:nowrap;gap:8px}
+@media(max-height:620px) and (orientation:landscape){.home-v4.has-affiliate-header .social-dock{flex-direction:row;bottom:max(10px,calc(env(safe-area-inset-bottom,0px) + 10px))}}
 @media(max-width:1180px){.home-support{flex-wrap:wrap;gap:18px}.home-support-actions{margin-left:90px}.home-search-card{column-gap:22px}.home-v4 .home-search-card{grid-template-columns:minmax(0,1fr) 325px;padding-inline:28px}}
 @media(max-width:900px){.home-shell{--home-gutter:20px}.home-hero-inner{min-height:470px}.home-hero-copy{max-width:560px}.home-v4 .home-hero h1{font-size:2.65rem}.home-v4 .home-search-card{grid-template-columns:1fr;padding:25px}.home-search-action{max-width:460px;width:100%;margin-top:8px}.home-v4 .home-affiliate-note{padding-top:4px}.home-destination-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.home-travel-card picture{padding-top:60.6%}.home-guide-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.home-guide-grid>:last-child{grid-column:1/-1;max-width:calc((100% - 20px)/2)}.home-guide-card picture{padding-top:45.45%}.home-footer-main{display:block}.home-v4 .home-footer-main>p{border:0;padding:14px 0 0}}
 @media(max-width:680px){
@@ -116,7 +118,6 @@
   .home-v4 .home-search-description{font-size:1rem}
   .home-search-action{max-width:none}
   .home-search-action .home-button{font-size:1rem;padding:13px 15px;min-height:52px}
-  .home-v4 .home-affiliate-note{font-size:.875rem;line-height:1.5}
   .home-destinations{padding-top:36px}
   .home-v4 .home-section-title{font-size:1.85rem;margin-bottom:30px}
   .home-destination-grid{gap:14px}
