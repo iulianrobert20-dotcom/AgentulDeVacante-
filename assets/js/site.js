@@ -244,6 +244,25 @@
     });
   }
 
+  function setupAccessibleFaqs(){
+    document.querySelectorAll('.inner-v4 .faq-item').forEach((item, index) => {
+      const button = item.querySelector('button.faq-q');
+      const answer = item.querySelector('.faq-a');
+      if (!button || !answer) return;
+      item.removeAttribute('onclick');
+      button.type = 'button';
+      if (!answer.id) answer.id = `faq-answer-${index + 1}`;
+      button.setAttribute('aria-controls', answer.id);
+      const setOpen = (open) => {
+        item.classList.toggle('open', open);
+        button.setAttribute('aria-expanded', String(open));
+        answer.hidden = !open;
+      };
+      setOpen(item.classList.contains('open'));
+      button.addEventListener('click', () => setOpen(!item.classList.contains('open')));
+    });
+  }
+
   function setupTracking(){
     document.addEventListener('click', (event) => {
       const link = event.target.closest('a[href]');
@@ -263,6 +282,7 @@
     setupMenu();
     setupOfferDetails();
     setupLeadForm();
+    setupAccessibleFaqs();
     setupTracking();
   });
 })();

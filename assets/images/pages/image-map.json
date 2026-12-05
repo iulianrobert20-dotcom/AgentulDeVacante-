@@ -1,0 +1,115 @@
+{
+  "https://images.unsplash.com/photo-1589561253898-768105ca91a8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80": {
+    "pages": [
+      "antalya-vs-belek-vs-side-2026.html"
+    ],
+    "sourceStatus": 200,
+    "action": "replace_unrelated",
+    "fallback": "assets/images/home-turkey-resort.jpg",
+    "webpSrcset": "assets/images/home-turkey-resort-small.webp 480w, assets/images/home-turkey-resort.webp 900w",
+    "width": 900,
+    "height": 600,
+    "recommendedAlt": "Resort cu piscină și palmieri, imagine de inspirație",
+    "locationVerified": false,
+    "note": "Imagine ilustrativă; nu reprezintă o confirmare a hotelului, stațiunii sau serviciilor descrise."
+  },
+  "https://images.unsplash.com/photo-1488646953014-85cb44e25828?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80": {
+    "pages": [
+      "asigurare-calatorie-craiova.html"
+    ],
+    "sourceStatus": 200,
+    "action": "localize",
+    "fallback": "assets/images/pages/travel-planning.jpg",
+    "webpSrcset": "assets/images/pages/travel-planning-480.webp 480w, assets/images/pages/travel-planning-960.webp 960w, assets/images/pages/travel-planning-1200.webp 1200w",
+    "width": 1200,
+    "height": 948,
+    "recommendedAlt": "Hartă, rucsac și aparat foto pentru planificarea unei călătorii, imagine de inspirație",
+    "locationVerified": false,
+    "note": "Imagine ilustrativă; nu reprezintă o confirmare a hotelului, stațiunii sau serviciilor descrise."
+  },
+  "https://images.unsplash.com/photo-1605281317010-fe5ffe798166?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80": {
+    "pages": [
+      "ce-sa-vizitezi-in-antalya-2026.html",
+      "vacante-tunisia-craiova-2026.html"
+    ],
+    "sourceStatus": 200,
+    "action": "localize",
+    "fallback": "assets/images/pages/yacht-at-sea.jpg",
+    "webpSrcset": "assets/images/pages/yacht-at-sea-480.webp 480w, assets/images/pages/yacht-at-sea-960.webp 960w, assets/images/pages/yacht-at-sea-1200.webp 1200w",
+    "width": 1200,
+    "height": 825,
+    "recommendedAlt": "Iaht pe mare, imagine de inspirație pentru călătorii",
+    "locationVerified": false,
+    "note": "Imagine ilustrativă; nu reprezintă o confirmare a hotelului, stațiunii sau serviciilor descrise."
+  },
+  "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80": {
+    "pages": [
+      "cele-mai-frumoase-plaje-din-thassos-2026.html"
+    ],
+    "sourceStatus": 200,
+    "action": "localize",
+    "fallback": "assets/images/pages/beach-at-sunset.jpg",
+    "webpSrcset": "assets/images/pages/beach-at-sunset-480.webp 480w, assets/images/pages/beach-at-sunset-960.webp 960w, assets/images/pages/beach-at-sunset-1200.webp 1200w",
+    "width": 1200,
+    "height": 798,
+    "recommendedAlt": "Plajă cu nisip și valuri la apus, imagine de inspirație",
+    "locationVerified": false,
+    "note": "Imagine ilustrativă; nu reprezintă o confirmare a hotelului, stațiunii sau serviciilor descrise."
+  },
+  "https://images.unsplash.com/photo-1503152394-c571994fd383?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80": {
+    "pages": [
+      "top-10-hoteluri-all-inclusive-creta-2026.html"
+    ],
+    "sourceStatus": 200,
+    "action": "localize",
+    "fallback": "assets/images/pages/ancient-temple.jpg",
+    "webpSrcset": "assets/images/pages/ancient-temple-480.webp 480w, assets/images/pages/ancient-temple-960.webp 960w, assets/images/pages/ancient-temple-1200.webp 1200w",
+    "width": 1200,
+    "height": 800,
+    "recommendedAlt": "Templu antic cu coloane de piatră, imagine de inspirație",
+    "locationVerified": false,
+    "note": "Imagine ilustrativă; nu reprezintă o confirmare a hotelului, stațiunii sau serviciilor descrise."
+  },
+  "https://images.unsplash.com/photo-1601581875309-fafbf2d3ed3a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80": {
+    "pages": [
+      "vacante-bulgaria-cu-masina-craiova-2026.html"
+    ],
+    "sourceStatus": 200,
+    "action": "localize",
+    "fallback": "assets/images/pages/seaside-terraces.jpg",
+    "webpSrcset": "assets/images/pages/seaside-terraces-480.webp 480w, assets/images/pages/seaside-terraces-960.webp 960w, assets/images/pages/seaside-terraces-1200.webp 1200w",
+    "width": 1200,
+    "height": 900,
+    "recommendedAlt": "Terase și clădiri albe pe malul mării, imagine de inspirație",
+    "locationVerified": false,
+    "note": "Imagine ilustrativă; nu reprezintă o confirmare a hotelului, stațiunii sau serviciilor descrise."
+  },
+  "https://images.unsplash.com/photo-1596392301391-76e1f8f2a0c0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80": {
+    "pages": [
+      "vacante-cipru-craiova-2026.html"
+    ],
+    "sourceStatus": 404,
+    "action": "replace_broken",
+    "fallback": "assets/images/home-egypt.jpg",
+    "webpSrcset": "assets/images/home-egypt-small.webp 480w, assets/images/home-egypt.webp 900w",
+    "width": 900,
+    "height": 600,
+    "recommendedAlt": "Plajă și mare turcoaz, imagine de inspirație",
+    "locationVerified": false,
+    "note": "Imagine ilustrativă; nu reprezintă o confirmare a hotelului, stațiunii sau serviciilor descrise."
+  },
+  "https://images.unsplash.com/photo-1539768942893-daf53e448371?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80": {
+    "pages": [
+      "vacante-hurghada-egipt-craiova-2026.html"
+    ],
+    "sourceStatus": 200,
+    "action": "localize",
+    "fallback": "assets/images/pages/pyramids-and-camels.jpg",
+    "webpSrcset": "assets/images/pages/pyramids-and-camels-480.webp 480w, assets/images/pages/pyramids-and-camels-960.webp 960w, assets/images/pages/pyramids-and-camels-1200.webp 1200w",
+    "width": 1200,
+    "height": 800,
+    "recommendedAlt": "Călători pe cămile lângă piramide la apus, imagine de inspirație pentru Egipt",
+    "locationVerified": false,
+    "note": "Imagine ilustrativă; nu reprezintă o confirmare a hotelului, stațiunii sau serviciilor descrise."
+  }
+}

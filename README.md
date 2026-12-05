@@ -1,5 +1,13 @@
 # AgentulDeVacante.ro – versiunea V3
 
+## Design comun al paginilor – 5 decembrie 2026
+- Cele 21 de pagini secundare folosesc `assets/css/pages.css`: paleta indigo/portocaliu, tipografia sans, butoanele, cardurile și footer-ul sunt aliniate cu homepage-ul.
+- `node scripts/sync-design.mjs` aplică șabloanele comune fără să schimbe titlurile, canonical, H1, JSON-LD sau legăturile interne. Scriptul verifică păstrarea conținutului și poate fi rulat repetat.
+- Ordinea sincronizărilor este `node scripts/sync-affiliate.mjs`, apoi `node scripts/sync-design.mjs`, apoi verificările existente `check-affiliate.mjs` și `check-p0.mjs`.
+- Fotografiile articolelor sunt locale, cu `srcset` WebP și rezervă JPEG. Maparea se află în `assets/images/pages/image-map.json`.
+- Cele patru butoane sociale rămân flotante pe toate paginile. Acordeoanele cu butoane au stări accesibile și funcționează cu Enter și Space; întrebările statice rămân vizibile.
+- Verificare responsive în browser: toate paginile secundare la 320, 768 și 1440 px, plus verificări vizuale la 390 px. Testarea pe dispozitive fizice iOS/Android nu a fost disponibilă.
+
 ## Homepage indigo/portocaliu – 5 decembrie 2026
 - Homepage-ul urmează macheta aprobată: hero cu familie, panou pentru căutarea prin Destine Holidays, patru destinații, ajutor personalizat și ghiduri cu fotografii.
 - Stilurile paginii sunt în `assets/css/home.css`; antetul comun se generează în continuare cu `scripts/sync-affiliate.mjs` și păstrează afilierea pe toate paginile.
