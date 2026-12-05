@@ -1,5 +1,13 @@
 # AgentulDeVacante.ro – versiunea V3
 
+## Homepage indigo/portocaliu – 5 decembrie 2026
+- Homepage-ul urmează macheta aprobată: hero cu familie, panou pentru căutarea prin Destine Holidays, patru destinații, ajutor personalizat și ghiduri cu fotografii.
+- Stilurile paginii sunt în `assets/css/home.css`; antetul comun se generează în continuare cu `scripts/sync-affiliate.mjs` și păstrează afilierea pe toate paginile.
+- Fotografiile sunt găzduite local, cu variante WebP dimensionate pentru mobil și JPEG de rezervă. Imaginea hero a fost generată pentru proiect după machetă; fotografiile de destinație sunt ilustrative.
+- Formularul WhatsApp este într-o secțiune extensibilă, accesibilă prin toate linkurile `#cerere-oferta`. Deschiderea WhatsApp este sincronă cu trimiterea, cu buton de reîncercare. Mesajul rămâne în memorie și nu este inclus în linkuri sau evenimente Analytics.
+- Adaptări: viewport cu zone de siguranță, câmpuri de 16 px, ținte tactile de minimum 44 px, grile responsive, preferință de mișcare redusă și meniu care funcționează cu tastatura.
+- Verificările de layout pe dimensiuni simulate nu înlocuiesc un test pe iPhone sau Android fizic.
+
 ## Căutare online prin afiliere – 4 decembrie 2026
 - Toate cele 22 de pagini au un antet comun cu „Caută vacanțe online”, vizibil și pe telefon, plus acces în meniul mobil.
 - Ghidurile, pagina Despre și 404 au și o secțiune de căutare în conținut. Pagina principală și Oferte păstrează secțiunile dedicate; politica de confidențialitate are accesul în antet.

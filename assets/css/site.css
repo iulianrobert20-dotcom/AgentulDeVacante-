@@ -663,21 +663,26 @@ html:has(body.has-affiliate-header),body.has-affiliate-header{overflow-x:clip}
   position:sticky;top:0;z-index:5000;width:100%;
   background:#fff;border-bottom:1px solid #dbe6eb;
   padding-top:env(safe-area-inset-top,0px);
+  padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px);
   color:#18303d;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
   line-height:1.4;text-align:left;
 }
+.whatsapp-retry button{display:inline-flex;align-items:center;min-height:44px;padding:10px 16px;border:1px solid #00677f;border-radius:10px;background:#fff;color:#00677f;font:inherit;font-weight:700;cursor:pointer}
+.whatsapp-retry button:focus-visible{outline:3px solid #ff7900;outline-offset:3px}
 .adv-header-inner{
-  position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;
-  align-items:center;gap:22px;width:min(1160px,calc(100% - 32px));
+  position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;
+  align-items:center;gap:20px;width:min(1280px,calc(100% - 48px));
   min-height:82px;margin:0 auto;padding:10px 0;
 }
 .adv-site-header .adv-brand{
   display:inline-flex;align-items:center;gap:8px;min-width:0;
   font-weight:800;font-size:1.03rem;letter-spacing:-.04em;
-  color:#092c3e;text-decoration:none;white-space:nowrap;
+  color:#2a376b;text-decoration:none;white-space:nowrap;
 }
 .adv-brand img{display:block;width:56px;height:44px;object-fit:contain;flex:none}
-.adv-brand>span>span{color:#008b99}.adv-brand small{font-size:.72em}
+.adv-brand>span>span{color:#36447a}.adv-brand small{font-size:.72em}
+.adv-site-header .adv-header-phone{display:inline-flex;align-items:center;gap:7px;min-height:44px;color:#2a376b;text-decoration:none;font-size:.9375rem;font-weight:650;white-space:nowrap}
+.adv-header-phone svg{width:20px;height:20px}
 .adv-site-header .adv-desktop-nav,.adv-site-header .adv-mobile-nav{
   position:static;inset:auto;z-index:auto;width:auto;margin:0;padding:0;
   border:0;background:transparent;backdrop-filter:none;box-shadow:none;
@@ -688,14 +693,15 @@ html:has(body.has-affiliate-header),body.has-affiliate-header{overflow-x:clip}
   color:#294c5b;text-decoration:none;font-size:.9375rem;font-weight:650;
   line-height:1.4;white-space:nowrap;
 }
-.adv-site-header a:hover,.adv-site-header a[aria-current="page"]{color:#00677f}
+.adv-site-header a:hover,.adv-site-header a[aria-current="page"]{color:#2a376b}
+.adv-desktop-nav a[aria-current="page"]{text-decoration:underline;text-decoration-color:#ff7900;text-underline-offset:10px;text-decoration-thickness:2px}
 .adv-site-header .adv-header-search{
   display:inline-flex;align-items:center;justify-content:center;min-height:48px;
-  padding:12px 18px;border-radius:999px;background:#e4a332;color:#132d39;
+  padding:12px 18px;border-radius:14px;background:linear-gradient(176deg,#2a376b,#3c4f97);color:#fff;
   font-size:.9375rem;font-weight:800;text-decoration:none;white-space:nowrap;
-  box-shadow:0 6px 18px rgba(228,163,50,.2);
+  box-shadow:0 4px 12px rgba(42,55,107,.14);
 }
-.adv-site-header .adv-header-search:hover{background:#f0b447;color:#132d39}
+.adv-site-header .adv-header-search:hover{background:#29386e;color:#fff}
 .adv-site-header .adv-menu-toggle{
   display:none;align-items:center;justify-content:center;width:44px;height:44px;
   border:1px solid #c5d8df;border-radius:12px;background:#fff;color:#092c3e;
@@ -740,15 +746,16 @@ body.error-page{display:block;padding:0;text-align:center}
 .error-page .role-disclosure{margin-top:32px;text-align:left}
 .has-affiliate-header #main,.has-affiliate-header #cerere-oferta,
 .has-affiliate-header #cauta-vacante{scroll-margin-top:102px}
-@media(max-width:1100px){
+@media(max-width:1180px){
   .adv-header-inner{grid-template-columns:minmax(0,1fr) auto auto;gap:16px}
+  .adv-site-header .adv-header-phone{display:none}
   .adv-site-header .adv-desktop-nav{display:none}
   .adv-site-header .adv-menu-toggle{display:inline-flex}
   .adv-site-header .adv-mobile-nav.open{
     display:grid;position:absolute;inset:calc(100% + 1px) 0 auto;
     padding:12px;background:#fff;border:1px solid #dbe6eb;border-radius:0 0 18px 18px;
     box-shadow:0 12px 28px rgba(9,44,62,.15);gap:4px;
-    max-height:calc(100dvh - 155px);overflow-y:auto;
+    max-height:calc(100vh - 155px);max-height:calc(100dvh - 155px);overflow-y:auto;
   }
   .adv-site-header .adv-mobile-nav a{padding:12px;border-radius:9px;white-space:normal}
   .adv-site-header .adv-mobile-nav a:hover{background:#eaf7fa}

@@ -43,8 +43,7 @@
   function setupCookieConsent(){
     const banner = document.createElement('section');
     banner.className = 'cookie-banner';
-    banner.setAttribute('role', 'dialog');
-    banner.setAttribute('aria-modal', 'true');
+    banner.setAttribute('role', 'region');
     banner.setAttribute('aria-labelledby', 'cookie-title');
     banner.innerHTML = `
       <h2 id="cookie-title">Preferințe pentru statistici</h2>
@@ -55,12 +54,13 @@
       </div>`;
     document.body.appendChild(banner);
 
-    const settings = document.createElement('button');
+    const settings = document.querySelector('[data-cookie-settings]') || document.createElement('button');
     settings.className = 'cookie-settings';
     settings.type = 'button';
     settings.textContent = 'Setări cookie';
     settings.setAttribute('aria-label', 'Modifică preferințele pentru cookie-uri');
-    document.body.appendChild(settings);
+    if (!settings.isConnected) document.body.appendChild(settings);
+    let openedFromSettings = false;
 
     const applyChoice = (choice) => {
       saveConsent(choice);
@@ -73,6 +73,10 @@
         // oprește colectarea imediat ce preferința de refuz este salvată.
         window.location.reload();
       }
+      if (openedFromSettings) {
+        settings.focus({ preventScroll: true });
+        openedFromSettings = false;
+      }
     };
 
     banner.addEventListener('click', (event) => {
@@ -80,6 +84,7 @@
       if (button) applyChoice(button.dataset.cookieChoice);
     });
     settings.addEventListener('click', () => {
+      openedFromSettings = true;
       banner.hidden = false;
       settings.hidden = true;
       banner.querySelector('button').focus();
@@ -142,9 +147,25 @@
     document.addEventListener('click', (event) => {
       if (menu.classList.contains('open') && !menu.contains(event.target) && !button.contains(event.target)) closeMenu();
     });
-    const desktop = window.matchMedia('(min-width:1101px)');
-    desktop.addEventListener('change', (event) => {
+    const desktop = window.matchMedia('(min-width:1181px)');
+    const onDesktopChange = (event) => {
       if (event.matches) closeMenu();
+    };
+    if (desktop.addEventListener) desktop.addEventListener('change', onDesktopChange);
+    else if (desktop.addListener) desktop.addListener(onDesktopChange);
+  }
+
+  function setupOfferDetails(){
+    const details = document.querySelector('details#cerere-oferta');
+    if (!details) return;
+    const openFromHash = () => {
+      if (location.hash === '#cerere-oferta') details.open = true;
+    };
+    openFromHash();
+    window.addEventListener('hashchange', openFromHash);
+    document.addEventListener('click', (event) => {
+      const link = event.target.closest('a[href]');
+      if (link && link.hash === '#cerere-oferta' && link.origin === location.origin) details.open = true;
     });
   }
 
@@ -164,6 +185,7 @@
   function setupLeadForm(){
     const form = document.querySelector('[data-lead-form]');
     if (!form) return;
+    let whatsappDraftUrl = '';
     let formStarted = false;
     let lastFormErrorAt = 0;
     form.addEventListener('invalid', () => {
@@ -199,9 +221,26 @@
         data.get('detalii') ? `Alte detalii: ${data.get('detalii')}` : ''
       ].filter(Boolean);
       const url = `https://wa.me/40774171971?text=${encodeURIComponent(lines.join('\n'))}`;
+      whatsappDraftUrl = url;
+      // Păstrăm deschiderea în gestul utilizatorului, inclusiv în Safari pe iPhone.
+      window.open(url, '_blank', 'noopener');
+      let retry = form.querySelector('[data-whatsapp-retry]');
+      if (!retry) {
+        const paragraph = document.createElement('p');
+        paragraph.className = 'whatsapp-retry';
+        retry = document.createElement('button');
+        retry.dataset.whatsappRetry = 'true';
+        retry.type = 'button';
+        retry.textContent = 'Deschide cererea în WhatsApp';
+        // Păstrăm mesajul în memorie, în afara linkurilor urmărite de Analytics.
+        retry.addEventListener('click', () => {
+          window.location.assign(whatsappDraftUrl);
+        });
+        paragraph.appendChild(retry);
+        form.appendChild(paragraph);
+      }
       track('whatsapp_open', { method: 'whatsapp_form', page_location: location.href });
-      showToast('Se deschide WhatsApp. Apasă Trimite pentru a transmite cererea.');
-      window.setTimeout(() => window.open(url, '_blank', 'noopener'), 250);
+      showToast('Apasă Trimite în WhatsApp. Dacă nu s-a deschis, folosește butonul de sub formular.');
     });
   }
 
@@ -211,7 +250,7 @@
       if (!link) return;
       const href = link.getAttribute('href') || '';
       if (link.hasAttribute('data-affiliate-search')) track('vacation_search_open', { partner: 'destine_holidays', placement: link.dataset.affiliateSearch, page_location: location.href });
-      else if (href.includes('wa.me/')) track('whatsapp_open', { method: 'link', link_url: href, page_location: location.href });
+      else if (href.includes('wa.me/')) track('whatsapp_open', { method: 'link', page_location: location.href });
       else if (href.includes('whatsapp.com/channel')) track('whatsapp_channel_click', { page_location: location.href });
       else if (href.startsWith('tel:')) track('phone_click', { page_location: location.href });
       else if (href.startsWith('mailto:')) track('email_click', { page_location: location.href });
@@ -222,6 +261,7 @@
     setupRoleDisclosure();
     setupCookieConsent();
     setupMenu();
+    setupOfferDetails();
     setupLeadForm();
     setupTracking();
   });

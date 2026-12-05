@@ -3,7 +3,7 @@ import path from 'node:path';
 
 const root = path.resolve(import.meta.dirname, '..');
 const affiliateUrl = 'https://app.destine-holidays.ro/a/N2MxN2YxNmM2NzNjOTUzODA0ODc0NGU1MDllZmI2OWE';
-const version = '20261204-sitewide';
+const version = '20261205-home';
 const pages = (await fs.readdir(root)).filter(name => name.endsWith('.html')).sort();
 const destinations = {
   'antalya-vs-belek-vs-side-2026.html': 'Turcia',
@@ -40,9 +40,10 @@ function header(name) {
   <div class="adv-header-inner">
     <a class="adv-brand" href="${prefix}index.html" aria-label="AgentulDeVacante.ro - Acasă"><img src="${prefix}assets/images/logo-mark.png" alt="" width="56" height="44" aria-hidden="true"><span>Agentul<span>DeVacante</span><small>.ro</small></span></a>
     <nav class="adv-desktop-nav" aria-label="Navigație principală">${navigation}</nav>
+    <a class="adv-header-phone" href="tel:+40774171971" aria-label="Sună la 0774 171 971"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 3 4 5c-1 6 9 16 15 15l2-3-5-3-2 2c-3-1-5-3-6-6l2-2-3-5Z"/></svg><span>0774 171 971</span></a>
     ${searchLink('header', 'adv-header-search')}
     <button class="adv-menu-toggle" type="button" data-menu-toggle aria-controls="adv-mobile-menu" aria-expanded="false" aria-label="Deschide meniul">☰</button>
-    <nav class="adv-mobile-nav" data-mobile-nav id="adv-mobile-menu" aria-label="Navigație mobilă">${navigation}${searchLink('mobile_nav')}<a href="${prefix}index.html#cerere-oferta">Cere ajutorul lui Robert</a></nav>
+    <nav class="adv-mobile-nav" data-mobile-nav id="adv-mobile-menu" aria-label="Navigație mobilă">${navigation}${searchLink('mobile_nav')}<a href="${prefix}index.html#cerere-oferta">Cere ajutorul lui Robert</a><a href="tel:+40774171971">Sună: 0774 171 971</a></nav>
   </div>
 </header>
 <!-- affiliate-header:end -->`;
