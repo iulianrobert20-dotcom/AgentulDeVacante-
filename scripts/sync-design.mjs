@@ -3,7 +3,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 
 const root = path.resolve(import.meta.dirname, '..');
-const version = '20261205-design';
+const version = '20261205-design2';
 const origin = 'https://agentuldevacante.ro';
 const names = (await fs.readdir(root)).filter(name => name.endsWith('.html') && name !== 'index.html').sort();
 const home = await fs.readFile(path.join(root, 'index.html'), 'utf8');

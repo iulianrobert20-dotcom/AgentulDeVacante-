@@ -15,6 +15,8 @@ body.inner-v4{
 .inner-v4 .highlight-badge,.inner-v4 .trending-badge,.inner-v4 .stat-label,.inner-v4 .transport-highlight,
 .inner-v4 .route-num,.inner-v4 .s-temp,.inner-v4 .trust-item,.inner-v4 .dest-badge{font-size:.875rem}
 .inner-v4 .s-desc{font-size:1rem}
+.inner-v4 .trending-badge,.inner-v4 .dest-badge{background:#eef1fc;color:#36447a;border:1px solid #dfe5f5;animation:none}
+.inner-v4 .season-card .s-temp{color:#36447a}
 .inner-v4 .trust-bar{background:#f5f6fb;border-bottom:1px solid #e1e6f0}
 .inner-v4 h1,.inner-v4 h2,.inner-v4 h3,.inner-v4 h4,
 .inner-v4 .hotel-name,.inner-v4 .beach-name,.inner-v4 .obj-title,.inner-v4 .dest-name,
